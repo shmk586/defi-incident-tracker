@@ -20,11 +20,11 @@ estimates where the source stated one.
 
 | File | Format | Notes |
 |---|---|---|
-| `incidents.json` | JSON | Full dataset (schema.org/Dataset wrapper), 15 fields per record incl. per-record `qualityFlags` — honest markers of data quality (see *Quality, honestly* below) |
+| `incidents.json` | JSON | Full dataset (schema.org/Dataset wrapper), 16 fields per record incl. per-record `qualityFlags` — honest markers of data quality (see *Quality, honestly* below) |
 | `incidents.csv` | CSV | Same records, RFC 4180 escaped, 13 columns |
 | `data/incidents-sample.csv` | CSV | First 100 records — byte-identical rows to `incidents.csv`, for schema inspection and quick loads |
 
-The JSON records also carry two fields the CSV omits: `lossBasis` and `revision`.
+The JSON records also carry three fields the CSV omits: `lossBasis`, `revision`, and `sourceHeadline` — the last is optional, present when the source provided one.
 
 ## How it updates
 
@@ -44,11 +44,12 @@ versionable mirror refreshed to match.
 |---|---|---|
 | `id` | ✓ | Stable record id |
 | `protocol` | ✓ | Affected protocol (some rows carry a source-fed headline — flagged `protocol-may-be-headline`, not removed) |
+| `sourceHeadline` | – | Headline of the primary report — optional; present when the source provided one |
 | `chain` | ✓ | Blockchain (blank / "Not specified" when the source did not state one) |
 | `technique` | ✓ | Attack technique where known |
 | `lossUsd` | ✓ | Loss estimate in USD, or `null` when unsourced (never defaulted to 0) |
 | `lossBasis` | – | How to read the USD figure: `event` (single-event loss) · `aggregate` (multiple or periodic totals) · `market` (market-cap/scale move, not a loss) · `unknown` (cannot be verified as a loss; excluded from money totals) |
-| `status` | ✓ | `confirmed` / `review` / `resolved` |
+| `status` | ✓ | `confirmed` / `review` / `unverified` / `resolved` — `review` means a source reports the event but loss or cause is not settled yet |
 | `severity` | ✓ | Editor-assessed severity |
 | `confidence` | ✓ | `0..1` — reviewer confidence in the record's *sourcing*, not in the loss figure |
 | `firstSeen` | ✓ | Date the event was first observed |
